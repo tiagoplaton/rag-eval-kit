@@ -17,21 +17,7 @@ flowchart LR
 
 ## Arquitetura alvo na AWS
 
-```mermaid
-flowchart TB
-  U[Usuario] --> W[AWS WAF] --> ALB[Application Load Balancer]
-  subgraph VPC[VPC em duas zonas]
-    ALB --> T1[Tarefa Fargate na zona A]
-    ALB --> T2[Tarefa Fargate na zona B]
-    T1 --> E[VPC endpoints]
-    T2 --> E
-  end
-  E --> BR[Amazon Bedrock com Guardrails]
-  E --> CW[CloudWatch Logs]
-  E --> ECR[Amazon ECR e S3]
-  GH[GitHub Actions] -- OIDC --> ECR
-  FIS[AWS FIS] -. encerra tarefa .-> T1
-```
+![Diagrama da arquitetura proposta na AWS](architecture.png)
 
 ## Decisões
 
